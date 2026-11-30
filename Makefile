@@ -9,9 +9,9 @@ LIBFTPRINTF	= $(LIBFT_ROOT)/ft_printf/libftprintf.a
 
 INCLUDES	= -I$(LIBFT_ROOT)/src -I$(LIBFT_ROOT)/ft_printf
 
-SRCS		= main.c \
-			  parse_args.c \
-			  push_swap_utils.c
+SRCS		=	commands.c \
+				main.c \
+				parse_input.c
 OBJS		= $(SRCS:.c=.o)
 
 all: $(NAME)
@@ -22,7 +22,7 @@ $(NAME): $(OBJS) $(LIBFT) $(LIBFTPRINTF)
 $(LIBFT) $(LIBFTPRINTF):
 	$(MAKE) -C $(LIBFT_ROOT)
 
-%.o: %.c push_swap.h
+%.o: %.c pushswap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
