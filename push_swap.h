@@ -48,5 +48,7 @@ typedef struct s_stack
 char	**parse_args(int argc, char **argv, t_conf *cfg);
 
 int ft_strcmp(const char *s1, const char *s2);
+int	parse_int(const char *str, int *out);
+int	token_to_stack(char **tokens, t_stack *a);
 
 #endif
