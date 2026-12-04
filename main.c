@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:11 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/11/30 17:34:39 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/04 18:14:41 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,6 +123,6 @@ int	run(int argc, char **argv)
 int	main(int argc, char **argv)
 {
 	if (run(argc, argv))
-		printf("Error\n");
+		ft_printf("Error\n");
 	return (0);
 }
