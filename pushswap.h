@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:07:12 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/12/04 19:14:32 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/06 00:13:32 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,21 +14,38 @@
 # define PUSHSWAP_H
 
 # include "libft.h"
-
-void	rotate(t_list **stack, char id);
-void	rrotate(t_list **stack, char id);
-void	push(t_list **a, t_list **b, char to);
-void	swap(t_list **stack);
-t_list	*parse_inputs(int argc, char **argv);
+# include "libft/ft_printf/ft_printf.h"
 
 typedef enum e_op
 {
-	SA, SB, SS, PA, PB, RA, RB, RR, RRA, RRB, RRR
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR
 }	t_op;
 
 typedef struct s_stats
 {
 	int	count[11];
 }	t_stats;
+
+void	rotate(t_list **stack, char id, t_stats *st);
+void	rrotate(t_list **stack, char id, t_stats *st);
+void	push(t_list **a, t_list **b, char to, t_stats *st);
+void	swap(t_list **stack, char id, t_stats *st);
+t_list	*parse_inputs(int argc, char **argv);
+double	compute_disorder(t_list *a);
+void	record(t_stats *st, t_op op, char *name);
+void	print_bench(double disorder, char *strat, t_stats *st);
+int		lowest_index(t_list *stack);
+int		is_sorted(t_list *stack);
+void	insertion_sort(t_list **a, t_list **b, t_stats *st);
 
 #endif

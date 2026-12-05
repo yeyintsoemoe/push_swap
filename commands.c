@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   commands.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tnay-min <tnay-min@student.42singapore.    +#+  +:+       +#+        */
+/*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 04:06:20 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/11/30 15:35:07 by tnay-min         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:06:35 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include "pushswap.h"
 #include <stdio.h>
 
 /*
@@ -20,7 +21,7 @@
 	b joins as head
 	set head pointer
 */
-void	swap(t_list **stack)
+void	swap(t_list **stack, char id, t_stats *st)
 {
 	t_list	*a;
 	t_list	*b;
@@ -34,9 +35,13 @@ void	swap(t_list **stack)
 	a->next = b->next;
 	b->next = a;
 	*stack = b;
+	if (id == 'a')
+		record(st, SA, "sa");
+	if (id == 'b')
+		record(st, SB, "sb");
 }
 
-void	rotate(t_list **stack, char id)
+void	rotate(t_list **stack, char id, t_stats *st)
 {
 	t_list	*a;
 
@@ -48,10 +53,13 @@ void	rotate(t_list **stack, char id)
 	*stack = a->next;
 	a->next = NULL;
 	ft_lstadd_back(stack, a);
-	printf("r%c\n", id);
+	if (id == 'a')
+		record(st, RA, "ra");
+	if (id == 'b')
+		record(st, RB, "rb");
 }
 
-void	rrotate(t_list **stack, char id)
+void	rrotate(t_list **stack, char id, t_stats *st)
 {
 	t_list	*a;
 	t_list	*b;
@@ -67,19 +75,25 @@ void	rrotate(t_list **stack, char id)
 	a->next = NULL;
 	b->next = *stack;
 	*stack = b;
-	printf("rr%c\n", id);
+	if (id == 'a')
+		record(st, RRA, "rra");
+	if (id == 'b')
+		record(st, RRB, "rrb");
 }
 
 // Push from a to b
-void	push(t_list **a, t_list **b, char to)
+void	push(t_list **a, t_list **b, char to, t_stats *st)
 {
 	t_list	*top;
 
-	if (!a)
+	if (!a || !*a)
 		return ;
 	top = *a;
 	*a = top->next;
 	top->next = *b;
 	*b = top;
-	printf("p%c\n", to);
+	if (to == 'a')
+		record(st, PA, "pa");
+	if (to == 'b')
+		record(st, PB, "pb");
 }
