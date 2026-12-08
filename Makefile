@@ -10,6 +10,7 @@ LIBFTPRINTF	= $(LIBFT_ROOT)/ft_printf/libftprintf.a
 INCLUDES	= -I$(LIBFT_ROOT)/src -I$(LIBFT_ROOT)/ft_printf
 
 SRCS		=	commands.c \
+				commands_both.c \
 				main.c \
 				parse_input.c \
 				parse_flags.c \

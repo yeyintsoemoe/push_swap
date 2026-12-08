@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:11 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/12/08 16:21:43 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/08 19:10:09 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,10 @@ int	run(int argc, char **argv)
 int	main(int argc, char **argv)
 {
 	if (argc == 1)
+	{
+		ft_putstr_fd("No values provided\n", 2);
 		return (0);
+	}
 	if (run(argc, argv))
 	{
 		ft_putstr_fd("Error\n", 2);

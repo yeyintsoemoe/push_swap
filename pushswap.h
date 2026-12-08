@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:07:12 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/12/08 16:30:48 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/08 19:47:29 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,10 +55,21 @@ typedef struct s_conf
 	int		bench;
 }	t_conf;
 
+typedef struct s_chunk
+{
+	int	*sorted;
+	int	n;
+	int	size;
+	int	pushed;
+}	t_chunk;
+
 void	rotate(t_list **stack, char id, t_stats *st);
 void	rrotate(t_list **stack, char id, t_stats *st);
 void	push(t_list **a, t_list **b, char to, t_stats *st);
 void	swap(t_list **stack, char id, t_stats *st);
+void	swap_both(t_list **a, t_list **b, t_stats *st);
+void	rotate_both(t_list **a, t_list **b, t_stats *st);
+void	rrotate_both(t_list **a, t_list **b, t_stats *st);
 int		parse_inputs(int argc, char **argv, t_conf *cfg, t_list **stack);
 int		*parse_int(char	*str);
 double	compute_disorder(t_list *a);

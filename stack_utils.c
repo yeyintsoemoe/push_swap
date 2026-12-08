@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:48:13 by ymoe              #+#    #+#             */
-/*   Updated: 2026/12/05 23:50:48 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/08 17:06:50 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ int	lowest_index(t_list *stack)
 	int	content;
 
 	i = 0;
-	index = -1;
 	if (!stack)
-		return (index);
+		return (-1);
+	index = 0;
 	lowest = *(int *)stack->content;
 	while (stack)
 	{

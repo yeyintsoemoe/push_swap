@@ -6,13 +6,11 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 04:06:20 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/12/06 00:06:35 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/08 17:06:50 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "pushswap.h"
-#include <stdio.h>
 
 /*
 	null pointer check
