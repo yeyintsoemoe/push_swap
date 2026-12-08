@@ -3,44 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse_input.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tnay-min <tnay-min@student.42singapore.    +#+  +:+       +#+        */
+/*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 15:33:04 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/11/30 16:12:42 by tnay-min         ###   ########.fr       */
+/*   Created: 2026/12/07 18:46:10 by ymoe              #+#    #+#             */
+/*   Updated: 2026/12/07 18:46:16 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include <stdlib.h>
-#include <unistd.h>
-
-static int	is_num(char	*s)
-{
-	if (*s == '-' || *s == '+')
-		s++;
-	if (!*s)
-		return (0);
-	while (*s)
-	{
-		if (!ft_isdigit(*s))
-			return (0);
-		s++;
-	}
-	return (1);
-}
-
-static int	*parse_int(char	*str)
-{
-	int	*val;
-
-	if (!is_num(str))
-		return (NULL);
-	val = malloc(sizeof(int));
-	if (!val)
-		return (NULL);
-	*val = ft_atoi(str);
-	return (val);
-}
+#include "pushswap.h"
 
 static void	free_dptr(char **dptr)
 {
@@ -50,15 +20,30 @@ static void	free_dptr(char **dptr)
 		return ;
 	i = 0;
 	while (dptr[i])
-	{
-		free(dptr[i]);
-		i++;
-	}
+		free(dptr[i++]);
 	free(dptr);
 }
-// 0 success, 1 error
 
-static int	parse_input(char *arg, t_list	**stack)
+static int	has_value(t_list *lst, int value)
+{
+	while (lst)
+	{
+		if (*(int *)lst->content == value)
+			return (1);
+		lst = lst->next;
+	}
+	return (0);
+}
+
+static int	fail(t_list **stack, int *content, char **args)
+{
+	free(content);
+	ft_lstclear(stack, free);
+	free_dptr(args);
+	return (1);
+}
+
+static int	parse_input(char *arg, t_list **stack)
 {
 	int		i;
 	char	**args;
@@ -67,39 +52,43 @@ static int	parse_input(char *arg, t_list	**stack)
 
 	args = ft_split(arg, ' ');
 	if (!args || !args[0])
-		return (ft_lstclear(stack, free), free_dptr(args), 1);
+		return (fail(stack, NULL, args));
 	i = 0;
 	while (args[i])
 	{
 		content = parse_int(args[i++]);
-		if (!content)
-			return (ft_lstclear(stack, free), free_dptr(args), 1);
+		if (!content || has_value(*stack, *content))
+			return (fail(stack, content, args));
 		node = ft_lstnew(content);
 		if (!node)
-		{
-			(ft_lstclear(stack, free), free(content), free_dptr(args));
-			return (1);
-		}
+			return (fail(stack, content, args));
 		ft_lstadd_back(stack, node);
 	}
 	free_dptr(args);
 	return (0);
 }
 
-t_list	*parse_inputs(int argc, char **argv)
+int	parse_inputs(int argc, char **argv, t_conf *cfg, t_list **stack)
 {
-	int		i;
-	t_list	*stack;
+	int	i;
 
-	if (argc < 2)
-		return (NULL);
-	stack = NULL;
+	cfg->strat = ADAPTIVE;
+	cfg->bench = 0;
+	*stack = NULL;
 	i = 1;
 	while (i < argc)
 	{
-		if (parse_input(argv[i], &stack))
-			return (NULL);
+		if (ft_strncmp(argv[i], "--", 2) != 0)
+		{
+			if (parse_input(argv[i], stack))
+				return (1);
+		}
+		else if (!handle_flag(cfg, argv[i]))
+		{
+			ft_lstclear(stack, free);
+			return (1);
+		}
 		i++;
 	}
-	return (stack);
+	return (0);
 }

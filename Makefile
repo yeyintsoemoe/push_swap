@@ -12,10 +12,13 @@ INCLUDES	= -I$(LIBFT_ROOT)/src -I$(LIBFT_ROOT)/ft_printf
 SRCS		=	commands.c \
 				main.c \
 				parse_input.c \
+				parse_flags.c \
+				parse_int.c \
 				bench.c \
 				disorder.c \
-				simple_sort.c \
-				stack_utils.c
+				stack_utils.c \
+				simple_sort.c
+
 OBJS		= $(SRCS:.c=.o)
 
 all: $(NAME)
