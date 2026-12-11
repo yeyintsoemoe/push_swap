@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:07:12 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/12/08 19:47:29 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/11 20:31:21 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,5 +79,8 @@ int		lowest_index(t_list *stack);
 int		is_sorted(t_list *stack);
 void	insertion_sort(t_list **a, t_list **b, t_stats *st);
 int		handle_flag(t_conf *cfg, char *arg);
+int		normalization(t_list *a);
+int		medium_sort(t_list **a, t_list **b, t_stats *st);
+void	put_top(t_list **stack, char id, int index, t_stats *st);
 
 #endif

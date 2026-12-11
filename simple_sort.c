@@ -6,13 +6,13 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:51:17 by ymoe              #+#    #+#             */
-/*   Updated: 2026/12/06 00:14:39 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/11 18:07:04 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pushswap.h"
 
-static void	put_top(t_list **stack, char id, int index, t_stats *st)
+void	put_top(t_list **stack, char id, int index, t_stats *st)
 {
 	int		count;
 	int		len;
