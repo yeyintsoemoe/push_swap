@@ -6,7 +6,7 @@
 /*   By: tnay-min <tnay-min@student.42singapore.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:11 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/12/17 21:03:15 by tnay-min         ###   ########.fr       */
+/*   Updated: 2026/12/17 23:43:23 by tnay-min         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ static void	decide_strat(t_conf *cfg, double disorder, int size)
 		cfg->strat = COMPLEX;
 }
 
-int	run(int argc, char **argv)
+static int	run(int argc, char **argv)
 {
 	t_list	*a;
 	t_stats	st;
