@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   normalization.c                                    :+:      :+:    :+:   */
+/*   normalize.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
+/*   By: tnay-min <tnay-min@student.42singapore.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:31:06 by ymoe              #+#    #+#             */
-/*   Updated: 2026/12/11 16:37:29 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/17 19:39:07 by tnay-min         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,15 +26,15 @@ static int	rank_of(t_list *a, int value)
 	return (rank);
 }
 
-int	normalization(t_list *a)
+int	normalize(t_list *a)
 {
 	int		*ranks;
 	t_list	*cur;
 	int		i;
 
-	ranks = malloc(ft_lstsize(a) * sizeof(t_list));
+	ranks = malloc(ft_lstsize(a) * sizeof(int));
 	if (!ranks)
-		return (0);
+		return (1);
 	i = 0;
 	cur = a;
 	while (cur)
@@ -50,5 +50,5 @@ int	normalization(t_list *a)
 		cur = cur->next;
 	}
 	free(ranks);
-	return (1);
+	return (0);
 }

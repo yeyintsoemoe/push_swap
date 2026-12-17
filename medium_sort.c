@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   medium_sort.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tnay-min <tnay-min@student.42singapore.    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/17 23:27:42 by tnay-min          #+#    #+#             */
+/*   Updated: 2026/12/17 23:27:42 by tnay-min         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "pushswap.h"
 
 static int	index_of(t_list *stack, int rank)
@@ -18,7 +30,7 @@ static void	pull_back(t_list **a, t_list **b, t_stats *st)
 	while (*b)
 	{
 		put_top(b, 'b', index_of(*b, ft_lstsize(*b) - 1), st);
-		push(b, a, 'a', st);
+		push(a, b, 'a', st);
 	}
 }
 
@@ -55,9 +67,9 @@ static void	push_chunks(t_list **a, t_list **b, t_stats *st, int size)
 
 int	medium_sort(t_list **a, t_list **b, t_stats *st)
 {
-	if (!a || !b || !normalization(*a))
-		return (0);
+	if (!a || !b || normalize(*a))
+		return (1);
 	push_chunks(a, b, st, chunk_size(ft_lstsize(*a)));
 	pull_back(a, b, st);
-	return (1);
+	return (0);
 }

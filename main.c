@@ -3,19 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
+/*   By: tnay-min <tnay-min@student.42singapore.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:11 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/12/11 20:30:54 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/17 21:03:15 by tnay-min         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include "pushswap.h"
 
 static char	*label_of(t_strat strat)
 {
 	if (strat == MEDIUM)
 		return ("Medium / O(n sqrt(n))");
+	if (strat == COMPLEX)
+		return ("Complex / O(n log(n))");
 	return ("Simple / O(n^2)");
 }
 
@@ -26,14 +29,34 @@ static char	*dispatch(t_conf *cfg, t_list **a, t_stats *st)
 	b = NULL;
 	if (is_sorted(*a))
 		return (label_of(cfg->strat));
-	if (cfg->strat == MEDIUM)
+	if (cfg->strat == COMPLEX)
 	{
-		if (!medium_sort(a, &b, st))
+		if (complex_sort(a, &b, st))
 			return (NULL);
 	}
-	else if (cfg-> strat == SIMPLE)
-		insertion_sort(a, &b, st);
+	if (cfg->strat == MEDIUM)
+	{
+		if (medium_sort(a, &b, st))
+			return (NULL);
+	}
+	if (cfg-> strat == SIMPLE)
+	{
+		if (simple_sort(a, &b, st))
+			return (NULL);
+	}
 	return (label_of(cfg->strat));
+}
+
+static void	decide_strat(t_conf *cfg, double disorder, int size)
+{
+	if (cfg->strat != ADAPTIVE)
+		return ;
+	if (size <= 6 || disorder < 0.2)
+		cfg->strat = SIMPLE;
+	else if (disorder < 0.5)
+		cfg->strat = MEDIUM;
+	else
+		cfg->strat = COMPLEX;
 }
 
 int	run(int argc, char **argv)
@@ -50,6 +73,7 @@ int	run(int argc, char **argv)
 	if (!a)
 		return (0);
 	disorder = compute_disorder(a);
+	decide_strat(&cfg, disorder, ft_lstsize(a));
 	label = dispatch(&cfg, &a, &st);
 	if (label && cfg.bench)
 		print_bench(disorder, label, &st);

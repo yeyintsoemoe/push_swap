@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
+/*   By: tnay-min <tnay-min@student.42singapore.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:51:17 by ymoe              #+#    #+#             */
-/*   Updated: 2026/12/11 18:07:04 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/17 20:53:42 by tnay-min         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,15 +36,16 @@ void	put_top(t_list **stack, char id, int index, t_stats *st)
 	}
 }
 
-void	insertion_sort(t_list **a, t_list **b, t_stats *st)
+int	simple_sort(t_list **a, t_list **b, t_stats *st)
 {
 	if (!a || !b)
-		return ;
+		return (1);
 	while (*a)
 	{
 		put_top(a, 'a', lowest_index(*a), st);
 		push(a, b, 'b', st);
 	}
 	while (*b)
-		push(b, a, 'a', st);
+		push(a, b, 'a', st);
+	return (0);
 }

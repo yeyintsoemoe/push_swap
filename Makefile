@@ -19,8 +19,9 @@ SRCS		=	commands.c \
 				disorder.c \
 				stack_utils.c \
 				simple_sort.c \
-				normalization.c \
-				medium_sort.c
+				normalize.c \
+				medium_sort.c \
+				complex_sort.c
 
 OBJS		= $(SRCS:.c=.o)
 
