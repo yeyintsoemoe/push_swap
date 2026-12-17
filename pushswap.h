@@ -6,7 +6,7 @@
 /*   By: tnay-min <tnay-min@student.42singapore.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:07:12 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/12/17 20:32:29 by tnay-min         ###   ########.fr       */
+/*   Updated: 2026/12/18 00:06:20 by tnay-min         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "libft.h"
 # include "libft/ft_printf/ft_printf.h"
+#include "libft/get_next_line/get_next_line.h"
 
 # include <stdlib.h>
 # include <limits.h>

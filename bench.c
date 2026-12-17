@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
+/*   By: tnay-min <tnay-min@student.42singapore.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:45:59 by ymoe              #+#    #+#             */
-/*   Updated: 2026/12/04 20:42:54 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/12/18 00:45:12 by tnay-min         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,8 @@ void	print_bench(double disorder, char *strat, t_stats *st)
 
 void	record(t_stats *st, t_op op, char *name)
 {
+	if (!st)
+		return ;
 	st->count[op]++;
 	ft_putstr_fd(name, 1);
 	ft_putchar_fd('\n', 1);
