@@ -6,7 +6,7 @@
 /*   By: tnay-min <tnay-min@student.42singapore.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 23:37:25 by tnay-min          #+#    #+#             */
-/*   Updated: 2026/12/18 00:44:35 by tnay-min         ###   ########.fr       */
+/*   Updated: 2026/12/19 12:52:47 by tnay-min         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,13 @@ static int	perform_check(t_list **a)
 			break ;
 		if (perform_action(a, &b, line))
 			return (1);
+		free(line);
 	}
 	if (is_sorted(*a) && !b)
 		ft_putstr_fd("OK\n", 2);
 	else
 		ft_putstr_fd("KO\n", 2);
+	ft_lstclear(&b, free);
 	return (0);
 }
 
